@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Great Wall of China</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red:    #c0392b;
+      --gold:   #d4a017;
+      --ink:    #1a1208;
+      --paper:  #fdf6e3;
+      --stone:  #8d7b68;
+      --light:  #f5ede0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 92vh;
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      filter: brightness(0.65) saturate(1.1);
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 3rem 2rem 4rem;
+      width: 100%;
+      background: linear-gradient(transparent, rgba(10,6,2,0.82));
+    }
+
+    .hero-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 4.5rem 0; }
+
+    section + section {
+      border-top: 1px solid rgba(140,120,100,0.25);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 1.4rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      height: 3px;
+      width: 50px;
+      background: var(--gold);
+      margin-top: 6px;
+    }
+
+    p { margin-bottom: 1.2rem; font-size: 1.05rem; }
+
+    /* ── ABOUT INTRO ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .stat-box {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2rem 1.8rem;
+      border-left: 4px solid var(--gold);
+    }
+
+    .stat-box .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-box .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 0.3rem;
+    }
+
+    .stat-box .stat-desc {
+      margin-top: 0.8rem;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+    }
+
+    .stats-col { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    /* ── GALLERY ── */
+    .gallery-heading { margin-bottom: 2rem; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item.tall { grid-row: span 2; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: #fff;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1.2rem 0.8rem 0.6rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .gallery-item:hover .caption { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery-item.tall { grid-row: auto; }
+    }
+
+    /* ── FACTS ── */
+    .facts-section { background: var(--light); }
+    .facts-inner { padding: 4.5rem 0; }
+
+    .facts-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+
+    @media (max-width: 540px) {
+      .facts-list { grid-template-columns: 1fr; }
+    }
+
+    .facts-list li {
+      background: #fff;
+      border-left: 3px solid var(--red);
+      padding: 0.9rem 1.1rem;
+      font-size: 0.97rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .facts-list li::before {
+      content: '龙 ';
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* ── IMPORTANCE ── */
+    blockquote {
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.5rem;
+      background: rgba(212,160,23,0.07);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--stone);
+      margin: 2rem 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+    }
+
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <img
+      src="https://cdn.britannica.com/82/94382-050-20CF23DB/Great-Wall-of-China-Beijing.jpg"
+      alt="The Great Wall of China near Beijing"
+    />
+    <div class="hero-overlay">
+      <p class="hero-label">Historical Wonder</p>
+      <h1>The Great Wall<em>of China</em></h1>
+      <p class="hero-sub">万里长城 &nbsp;·&nbsp; Wànlǐ Chángchéng</p>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section>
+    <div class="container">
+      <h2>What Is It?</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            The Great Wall of China is one of the most spectacular feats of human engineering ever undertaken.
+            Stretching across mountains, deserts, and grasslands, it is a series of walls and fortifications
+            built to protect the Chinese empire from nomadic invasions from the north.
+          </p>
+          <p>
+            Construction began as early as the <strong>7th century BCE</strong> during the Warring States period,
+            when individual kingdoms built their own defensive walls. Emperor Qin Shi Huang first united these
+            sections around <strong>221 BCE</strong>, and the wall was massively expanded during the
+            <strong>Ming Dynasty (1368–1644 CE)</strong> into the iconic structure we recognise today.
+          </p>
+          <p>
+            Located in <strong>northern China</strong>, the wall runs roughly east–west from Shanhaiguan
+            on the Bohai Sea coast to Jiayuguan in the Gobi Desert, passing through provinces such as
+            Hebei, Beijing, Inner Mongolia, Shaanxi, and Gansu.
+          </p>
+        </div>
+        <div class="stats-col">
+          <div class="stat-box">
+            <div class="stat-number">21,196</div>
+            <div class="stat-label">Total length (km)</div>
+            <div class="stat-desc">Including all sections across all dynasties — enough to circle half the globe.</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">2,000+</div>
+            <div class="stat-label">Years of history</div>
+            <div class="stat-desc">Construction spanned multiple dynasties from the 7th century BCE onward.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GALLERY ══ -->
+  <section>
+    <div class="container">
+      <h2 class="gallery-heading">Scenes from the Wall</h2>
+      <div class="gallery">
+        <!-- Large left image -->
+        <div class="gallery-item tall" style="height:420px;">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIR_keOFuI5mKukccxo4QoqA3htbiCfvCaa-a_mNnMg4SKo8aMeVJW_LU&s=10"
+            alt="Great Wall of China scenic view"
+          />
+          <div class="caption">Scenic Vista</div>
+        </div>
+        <!-- Two right images -->
+        <div class="gallery-item" style="height:204px;">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/The_Great_Wall_of_China_at_Jinshanling-edit.jpg/1280px-The_Great_Wall_of_China_at_Jinshanling-edit.jpg"
+            alt="Jinshanling section of the Great Wall"
+          />
+          <div class="caption">Jinshanling Section</div>
+        </div>
+        <div class="gallery-item" style="height:204px;">
+          <img
+            src="https://www.popsci.com/wp-content/uploads/2025/02/Great-Wall-China.jpg?quality=85"
+            alt="Great Wall of China modern view"
+          />
+          <div class="caption">Wall Through the Ages</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HISTORICAL IMPORTANCE ══ -->
+  <section>
+    <div class="container">
+      <h2>Historical Importance</h2>
+      <blockquote>
+        "He who has not climbed the Great Wall is not a true hero." — Mao Zedong
+      </blockquote>
+      <p>
+        Beyond its military purpose, the Great Wall served as a powerful symbol of Chinese civilisation,
+        state power, and cultural identity. It defined the boundary between the agrarian Chinese heartland
+        and the nomadic steppes, facilitating customs control, taxation, and the regulation of trade along
+        the ancient Silk Road.
+      </p>
+      <p>
+        The wall's construction mobilised hundreds of thousands — perhaps millions — of soldiers, peasants,
+        and convicts. Countless labourers died during its construction and were reportedly buried within its
+        foundations, earning it the grim nickname <em>"the longest cemetery on Earth."</em>
+      </p>
+      <p>
+        Today it is a <strong>UNESCO World Heritage Site</strong> (inscribed 1987) and one of the most
+        visited tourist destinations in the world, drawing over 10 million visitors annually. It stands
+        as an enduring emblem of China's resilience and ingenuity.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ INTERESTING FACTS ══ -->
+  <div class="facts-section">
+    <div class="container facts-inner">
+      <h2>Interesting Facts</h2>
+      <ul class="facts-list">
+        <li>Contrary to popular belief, the Great Wall is <strong>not visible from space</strong> with the naked eye — it is too narrow.</li>
+        <li>Sticky rice mortar was used during the Ming Dynasty, making the wall extraordinarily durable.</li>
+        <li>The wall has <strong>over 30,000 beacon towers</strong> used to send smoke signals along its length.</li>
+        <li>At its highest point, the wall rises to <strong>9 metres (30 ft)</strong> tall and 4.5 metres wide at the top.</li>
+        <li>The Ming Dynasty section alone contains an estimated <strong>3.87 billion bricks</strong>.</li>
+        <li>Some sections of the wall in remote areas are still completely <strong>unrestored and crumbling</strong>.</li>
+        <li>The wall passes through <strong>15 provinces</strong> and autonomous regions of China.</li>
+        <li>UNESCO estimates that <strong>two-thirds</strong> of the original wall has disappeared due to erosion and human activity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <p>A tribute to <span>The Great Wall of China</span> &nbsp;·&nbsp; UNESCO World Heritage Site since 1987</p>
+    <p style="margin-top:0.4rem;">Created for History Studies &nbsp;·&nbsp; <span>historical_place.html</span></p>
+  </footer>
+
+</body>
+</html>
